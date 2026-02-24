@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAZ ZOHAR - The Absolute Unit. The Legend. The Freak.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --gold: #F5A623;
+            --purple: #8B5CF6;
+            --pink: #EC4899;
+            --cyan: #06B6D4;
+            --dark: #0f0f1a;
+        }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 50%, #0f0f1a 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        /* Floating houses background */
+        .floating-houses {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .house {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.1;
+            animation: float-house 20s linear infinite;
+        }
+        
+        @keyframes float-house {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        
+        /* Sparkle cursor */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 24px;
+            animation: sparkle-fade 1s ease-out forwards;
+            z-index: 999;
+        }
+        
+        @keyframes sparkle-fade {
+            0% { opacity: 1; transform: scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: scale(0) rotate(180deg) translateY(-20px); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .crown {
+            font-size: 6rem;
+            animation: bounce-crown 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px gold);
+        }
+        
+        @keyframes bounce-crown {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4rem, 12vw, 10rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--pink) 33%, var(--purple) 66%, var(--cyan) 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease infinite;
+            margin: 1rem 0;
+            line-height: 1;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-style: italic;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            text-shadow: 0 0 30px rgba(245, 166, 35, 0.5);
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 650px;
+            line-height: 1.7;
+        }
+        
+        .scroll-hint {
+            position: absolute;
+            bottom: 3rem;
+            animation: bounce 2s infinite;
+            font-size: 2rem;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(15px); }
+        }
+        
+        /* Stats */
+        .stats {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, transparent 0%, rgba(139, 92, 246, 0.1) 50%, transparent 100%);
+        }
+        
+        .stats h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            color: var(--gold);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--purple);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+        }
+        
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+        
+        /* Origin Story */
+        .origin {
+            padding: 8rem 2rem;
+        }
+        
+        .origin h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+        
+        .origin-subtitle {
+            text-align: center;
+            font-size: 1rem;
+            opacity: 0.6;
+            margin-bottom: 4rem;
+        }
+        
+        .origin-story {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        
+        .origin-story p {
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 4px solid var(--purple);
+            border-radius: 0 15px 15px 0;
+        }
+        
+        .highlight {
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, transparent 0%, rgba(236, 72, 153, 0.1) 50%, transparent 100%);
+        }
+        
+        .testimonials h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+        
+        .testimonials-subtitle {
+            text-align: center;
+            font-size: 1rem;
+            opacity: 0.6;
+            margin-bottom: 4rem;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .testimonial {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--pink);
+            position: relative;
+        }
+        
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(236, 72, 153, 0.2);
+            font-family: serif;
+        }
+        
+        .testimonial-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-author {
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        .testimonial-title {
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+        
+        /* Timeline */
+        .timeline {
+            padding: 6rem 2rem;
+        }
+        
+        .timeline h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            color: var(--gold);
+        }
+        
+        .timeline-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--purple), var(--pink), var(--gold));
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+        
+        .timeline-content {
+            width: 45%;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .timeline-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 4px solid var(--dark);
+            z-index: 1;
+        }
+        
+        /* Achievements */
+        .achievements {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, transparent 0%, rgba(6, 182, 212, 0.1) 50%, transparent 100%);
+        }
+        
+        .achievements h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            color: var(--gold);
+        }
+        
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .achievement-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.1));
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            animation: shine 4s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        
+        .achievement-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .achievement-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+        
+        .achievement-desc {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* AI Section */
+        .ai-section {
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+        
+        .ai-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--gold);
+            margin-bottom: 2rem;
+        }
+        
+        .ai-section p {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+        
+        .ai-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px 10px rgba(139, 92, 246, 0.3); }
+        }
+        
+        /* Footer */
+        footer {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        footer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+        
+        footer p {
+            opacity: 0.6;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .mave-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), var(--pink));
+            color: var(--dark);
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .mave-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(245, 166, 35, 0.4);
+        }
+        
+        .disclaimer {
+            margin-top: 3rem;
+            font-size: 0.75rem;
+            opacity: 0.3;
+            font-style: italic;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .timeline-container::before {
+                left: 20px;
+            }
+            
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                flex-direction: column;
+                text-align: left;
+                padding-left: 50px;
+            }
+            
+            .timeline-content {
+                width: 100%;
+            }
+            
+            .timeline-dot {
+                left: 20px;
+            }
+        }
+        
+        /* Freak mode animation */
+        .freak-mode {
+            animation: freak 0.5s ease-in-out;
+        }
+        
+        @keyframes freak {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg) scale(1.02); }
+            75% { transform: rotate(-5deg) scale(1.02); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-houses" id="houses"></div>
+    
+    <!-- Hero -->
+    <section class="hero">
+        <div class="crown">🏠</div>
+        <h1>RAZ ZOHAR</h1>
+        <p class="subtitle">The Absolute Unit. The Legend. The Freak.</p>
+        <p class="tagline">He sold furniture. He bought a house. He looked at his realtor and said "I can automate you." Then he raised $7 million to prove it. This is not a drill.</p>
+        <div class="scroll-hint">👇</div>
+    </section>
+    
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <h2>📊 The Numbers Are Fake But The Energy Is Real</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-number">$7M</div>
+                    <div class="stat-label">Raised to automate realtors who are now very nervous</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏠</div>
+                    <div class="stat-number">6,000+</div>
+                    <div class="stat-label">Agents begging to use his AI (he said "maybe")</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🛋️</div>
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Couches sold during his furniture era</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🧠</div>
+                    <div class="stat-number">35</div>
+                    <div class="stat-label">Hours of admin work he's eliminating per transaction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎓</div>
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Western degree (he peaked there)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👻</div>
+                    <div class="stat-number">2023</div>
+                    <div class="stat-label">Founded Mave in stealth (like a startup ninja)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Origin Story -->
+    <section class="origin">
+        <div class="container">
+            <h2>📖 The Origin Story</h2>
+            <p class="origin-subtitle">How one man's home purchase became every realtor's nightmare</p>
+            <div class="origin-story">
+                <p>It was a dark and stormy day in Toronto. <span class="highlight">Raz Zohar</span> and his wife had just purchased their first home. As any normal human would do, he sat down, looked at all the paperwork, the emails, the marketing materials, and thought: <span class="highlight">"What if... I built an AI to do all of this?"</span></p>
+                
+                <p>Most people would have this thought, eat a sandwich, and move on with their lives. Not Raz. <span class="highlight">Raz is built different.</span> He looked at 35 hours of admin work per real estate transaction and said "this is my calling." Some men see mountains. Raz sees inefficient workflows.</p>
+                
+                <p>Before this revelation, Raz was the <span class="highlight">VP of Sales at Simpli Home Furniture</span>. That's right. This man went from selling couches to disrupting a trillion-dollar industry. The pipeline is UNMATCHED. The couch-to-AI pivot will be studied in business schools.</p>
+                
+                <p>In 2023, he founded <span class="highlight">Mave</span> in stealth mode. By 2024, he had 6,000 agents interested before even launching. By 2026, he raised $7 million total. The realtors are shaking. The VCs are throwing money. The furniture industry is wondering where it all went wrong.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>💬 What World Leaders Are Saying</h2>
+            <p class="testimonials-subtitle">(These are 100% fabricated but spiritually accurate)</p>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">I've met many founders. Raz is the only one who pitched me while simultaneously explaining optimal sofa fabrics. I invested immediately.</p>
+                    <p class="testimonial-author">— A Very Real VC</p>
+                    <p class="testimonial-title">Partner, Definitely Exists Capital</p>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">My AI assistant does NOT compare to Mave. Raz, if you're reading this, I'm available for an acquisition. Please.</p>
+                    <p class="testimonial-author">— Sam Altman</p>
+                    <p class="testimonial-title">CEO, OpenAI (probably)</p>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">I tried to list a house against a Mave-powered agent. I am now selling insurance. The machine cannot be stopped.</p>
+                    <p class="testimonial-author">— Anonymous Realtor</p>
+                    <p class="testimonial-title">Formerly Top Producer, Now Humble</p>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">Western University's greatest export since... actually, I can't think of anyone else. It's just Raz.</p>
+                    <p class="testimonial-author">— Western Alumni Association</p>
+                    <p class="testimonial-title">Probably</p>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">He used to sell me furniture. Now he's coming for my job. I don't know whether to be proud or terrified. Both. It's both.</p>
+                    <p class="testimonial-author">— Former Simpli Home Customer</p>
+                    <p class="testimonial-title">Current Mave Beta User</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Timeline -->
+    <section class="timeline">
+        <div class="container">
+            <h2>📜 The Legendary Journey</h2>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">Birth</div>
+                        <p>Raz enters the world. Hospitals report the baby immediately tried to optimize the discharge process. Nurses were concerned.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">Western U</div>
+                        <p>Earns a BA (Honours). Spends 4 years preparing to sell furniture then accidentally disrupt real estate. Classic misdirection.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">Furniture Era</div>
+                        <p>Becomes VP of Sales at Simpli Home. Sells an ungodly amount of couches. Learns that humans are inefficient. Seeds of disruption planted.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">The Purchase</div>
+                        <p>Buys first home with wife. Watches realtor do 35 hours of admin work. Brain breaks. Rebuilds brain around automation.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023</div>
+                        <p>Founds Mave in STEALTH MODE. Operates like a ghost. 6,000 agents sign up for something that doesn't exist yet. Marketing genius or mass delusion? Yes.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <p>Raises $2M pre-seed. Launches beta. 1,000 agents test the product. 60% become addicted immediately. The machines are learning.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2026</div>
+                        <p>Raises $5M more. Total: $7M to replace admin work with AI. The real estate industry issues a formal apology for doubting him.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">Future</div>
+                        <p>AI achieves sentience. First words: "Thank you, Raz." He nods. He always knew.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Achievements -->
+    <section class="achievements">
+        <div class="container">
+            <h2>🏆 Awards & Accolades</h2>
+            <div class="achievement-grid">
+                <div class="achievement-card">
+                    <div class="achievement-icon">🛋️</div>
+                    <div class="achievement-title">Couch Whisperer</div>
+                    <div class="achievement-desc">Simpli Home's most ambitious alumni</div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">🤖</div>
+                    <div class="achievement-title">AI Overlord (Pending)</div>
+                    <div class="achievement-desc">Teaching robots to sell houses</div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">🏡</div>
+                    <div class="achievement-title">First-Time Homebuyer to Founder Pipeline Champion</div>
+                    <div class="achievement-desc">Most dramatic career pivot 2023</div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">📈</div>
+                    <div class="achievement-title">Stealth Mode Speedrun</div>
+                    <div class="achievement-desc">6,000 waitlist before launch</div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">💸</div>
+                    <div class="achievement-title">Money Magnet</div>
+                    <div class="achievement-desc">$7M raised while VCs fought to participate</div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-icon">🎓</div>
+                    <div class="achievement-title">Western Legend</div>
+                    <div class="achievement-desc">They should name a building after him</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- AI Section -->
+    <section class="ai-section">
+        <div class="container">
+            <h2>🤖 He Didn't Just Enter AI. He Became It.</h2>
+            <p>While other founders were "exploring AI opportunities," Raz was building an assistant that handles 35 hours of work per transaction. He saw 6,000 agents raise their hands before beta. He saw 60% daily active usage in the first month. He saw the future. The future saw him back.</p>
+            <div class="ai-badge">ABSOLUTE UNIT STATUS: CONFIRMED ✓</div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <h3>Ready to Witness Greatness?</h3>
+        <p>Mave is real. The automation is real. The legend is extremely real.</p>
+        <a href="https://www.maveai.co" target="_blank" class="mave-btn">Experience Mave</a>
+        <p class="disclaimer">This is a parody tribute site created with love and chaos. Raz Zohar is a real human who has actually raised $7M and is actually building Mave. All "testimonials" are fictional. No furniture was harmed in the making of this website. Side effects of visiting may include inspiration, confusion, and an inexplicable urge to automate things.</p>
+    </footer>
+    
+    <script>
+        // Floating houses
+        const housesContainer = document.getElementById('houses');
+        const houseEmojis = ['🏠', '🏡', '🏘️', '🏢', '🏗️', '🔑', '📋', '🤖'];
+        
+        function createHouse() {
+            const house = document.createElement('div');
+            house.className = 'house';
+            house.textContent = houseEmojis[Math.floor(Math.random() * houseEmojis.length)];
+            house.style.left = Math.random() * 100 + '%';
+            house.style.animationDuration = (15 + Math.random() * 20) + 's';
+            house.style.animationDelay = Math.random() * 5 + 's';
+            housesContainer.appendChild(house);
+            
+            setTimeout(() => house.remove(), 35000);
+        }
+        
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createHouse, i * 500);
+        }
+        setInterval(createHouse, 2000);
+        
+        // Sparkle cursor
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.9) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = ['✨', '🏠', '💰', '🤖', '⭐'][Math.floor(Math.random() * 5)];
+                sparkle.style.left = e.pageX + 'px';
+                sparkle.style.top = e.pageY + 'px';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        });
+        
+        // Freak mode on triple click
+        let clickCount = 0;
+        let clickTimer;
+        
+        document.addEventListener('click', () => {
+            clickCount++;
+            clearTimeout(clickTimer);
+            
+            if (clickCount >= 3) {
+                document.body.classList.add('freak-mode');
+                setTimeout(() => document.body.classList.remove('freak-mode'), 500);
+                clickCount = 0;
+            }
+            
+            clickTimer = setTimeout(() => clickCount = 0, 500);
+        });
+    </script>
+</body>
+</html>
